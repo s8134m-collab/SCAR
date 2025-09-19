@@ -1,0 +1,5 @@
+{
+  "name": "SCAR Architecture Simulation",
+  "description": "An interactive simulation of the SCAR (Semantic Communication & Autonomous Response) architecture for deep space missions.",
+  "requestFramePermissions": []
+}

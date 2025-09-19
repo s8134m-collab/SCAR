@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.font-mono {
+    font-family: 'Fira Code', monospace;
+}
+
+/* Transmission packet animation (Earth to Mars) */
+.packet-animate {
+    animation: transmit-forward 3.5s ease-in-out forwards;
+}
+
+@keyframes transmit-forward {
+    0% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+    50% {
+        transform: translateX(calc(50vw - 12rem)) scale(0.5);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(calc(100vw - 20rem)) scale(0.2);
+    }
+}
+
+/* Return packet animation (Mars to Earth) */
+.packet-return-animate {
+    right: 25%;
+    animation: transmit-return 3.5s ease-in-out forwards;
+}
+
+@keyframes transmit-return {
+     0% {
+        opacity: 1;
+        transform: translateX(0) scale(0.5);
+    }
+    50% {
+        transform: translateX(calc(-50vw + 12rem)) scale(0.75);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(calc(-100vw + 20rem)) scale(1);
+    }
+}
+
+
+/* Rover scanning animation */
+.rover-scanning {
+    animation: scan-pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes scan-pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.7;
+    }
+}
+
+
+/* Mission Stats panel fade-in */
+.mission-stats-fade-in {
+    animation: fade-in 0.5s ease-in;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Custom scrollbar for logs */
+.log-console::-webkit-scrollbar {
+    width: 6px;
+}
+.log-console::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.2);
+    border-radius: 3px;
+}
+.log-console::-webkit-scrollbar-thumb {
+    background: #4a5568;
+    border-radius: 3px;
+}
+.log-console::-webkit-scrollbar-thumb:hover {
+    background: #718096;
+}
